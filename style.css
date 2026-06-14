@@ -1,0 +1,1168 @@
+/* ==========================================================================
+   1. RESET, VARIÁVEIS E CONFIGURAÇÕES GERAIS
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #121212;
+    --text-main: #ffffff;
+    --text-muted: #aaaaaa;
+    --accent-white: #ffffff;
+    --border-color: #262626;
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+}
+
+/* ==========================================================================
+   2. HEADER & NAVEGAÇÃO (COM SUPORTE A MOBILE)
+   ========================================================================== */
+.nbhd-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nbhd-nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.2rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.nbhd-logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--text-main);
+}
+
+/* Menu padrão para Desktop */
+.nbhd-nav {
+    display: flex;
+    gap: 2rem;
+    transition: var(--transition-smooth);
+}
+
+.nav-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    position: relative;
+    transition: var(--transition-smooth);
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--text-main);
+}
+
+/* Botão do Menu Hambúrguer (Escondido no Desktop) */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-main);
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 1100;
+    transition: var(--transition-smooth);
+}
+
+/* ==========================================================================
+   ESTILOS ESPECÍFICOS PARA DISPOSITIVOS MÓVEIS (CELULAR)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .nbhd-nav-container {
+        padding: 1rem 1.5rem;
+    }
+
+    /* Exibe o botão hambúrguer no celular */
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Transforma a barra de navegação em uma gaveta flutuante (Dropdown Mobile) */
+    .nbhd-nav {
+        position: absolute;
+        top: 100%; /* Fixa logo abaixo do header */
+        left: 0;
+        width: 100%;
+        background-color: #0c0c0c; /* Um tom ligeiramente mais denso */
+        border-bottom: 1px solid var(--border-color);
+        flex-direction: column;
+        gap: 0;
+        padding: 0;
+        
+        /* Estado escondido por padrão no mobile */
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        pointer-events: none;
+    }
+
+    /* Classe dinâmica ativada via JavaScript para abrir o menu */
+    .nbhd-nav.is-open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+
+    /* Estilização dos links no formato de lista vertical para o celular */
+    .nav-link {
+        width: 100%;
+        padding: 1.2rem 2rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        font-size: 0.9rem;
+        display: block;
+    }
+
+    .nav-link:last-child {
+        border-bottom: none;
+    }
+
+    /* Remove pequenos efeitos de hover que não fazem sentido no toque */
+    .nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.03);
+    }
+}
+/* ==========================================================================
+   3. HERO SECTION (COM VÍDEO EM BACKGROUND)
+   ========================================================================== */
+.nbhd-hero {
+    height: 70vh; /* Mantém a altura atual do seu hero */
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 1rem;
+    overflow: hidden; /* Importante para o vídeo não vazar para fora da seção */
+    background-color: #000000; /* Fundo reserva caso o vídeo demore a carregar */
+}
+
+/* Estilização do Vídeo para cobrir todo o espaço */
+.hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    object-fit: cover; /* Faz o corte perfeito sem distorcer o vídeo */
+    z-index: 1; /* Fica no fundo de tudo */
+    filter: grayscale(100%) brightness(0.6); /* Força o vídeo a ficar P&B e um pouco mais escuro */
+}
+
+/* Camada de Overlay (Fica entre o vídeo e as letras) */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(10, 10, 10, 0.4), rgba(10, 10, 10, 0.8));
+    z-index: 2; /* Acima do vídeo, abaixo do texto */
+}
+
+/* Conteúdo (Textos e Botão) */
+.hero-content {
+    position: relative;
+    z-index: 3; /* Fica no topo mais alto para o usuário conseguir clicar no botão */
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    letter-spacing: 8px;
+    margin-bottom: 1rem;
+    color: var(--text-main);
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    letter-spacing: 1px;
+}
+
+.btn-explore {
+    display: inline-block;
+    padding: 0.9rem 2rem;
+    border: 1px solid var(--accent-white);
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: var(--transition-smooth);
+}
+
+.btn-explore:hover {
+    background-color: var(--accent-white);
+    color: var(--bg-primary);
+}
+
+/* ==========================================================================
+   4. SEÇÕES GERAIS E ESTRUTURA SOBRE
+   ========================================================================== */
+.nbhd-section {
+    padding: 8rem 2rem;
+}
+
+.section-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.section-subtitle {
+    color: var(--text-muted);
+    margin-top: -2rem;
+    margin-bottom: 3rem;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+@media(min-width: 768px) {
+    .about-grid {
+        grid-template-columns: 1.2fr 1fr;
+    }
+}
+
+.about-text p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+}
+
+.about-image-placeholder {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-secondary);
+}
+
+.aesthetic-box {
+    text-align: center;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    color: #444;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   4. SEÇÃO SOBRE (A BANDA) - COM IMAGEM ESTÉTICA
+   ========================================================================== */
+.about-section {
+    padding: 6rem 2rem;
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--bg-primary);
+}
+
+.about-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr; /* Divide o espaço: Texto maior, Foto menor */
+    gap: 4rem;
+    align-items: center;
+}
+
+.about-text {
+    text-align: left;
+}
+
+.about-text h2 {
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 1.5rem;
+    color: var(--text-main);
+}
+
+.about-text p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+}
+
+/* CONTAINER DA FOTO (AESTHETIC BOX) */
+.about-image-side {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.aesthetic-box {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 1 / 1; /* Garante que a caixa seja perfeitamente quadrada */
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 2.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+/* Moldura interna flutuante (Efeito estético extra) */
+.aesthetic-box::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 2px;
+    pointer-events: none;
+    transition: var(--transition-smooth);
+}
+
+.aesthetic-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Mantém a proporção do logo sem distorcer */
+    filter: grayscale(100%) brightness(0.9);
+    transition: var(--transition-smooth);
+    z-index: 2;
+}
+
+/* EFEITOS DE INTERAÇÃO (HOVER) */
+.aesthetic-box:hover {
+    border-color: var(--text-main);
+    background-color: #0d0d0d;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+.aesthetic-box:hover::before {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.aesthetic-box:hover img {
+    filter: grayscale(0%) brightness(1);
+    transform: scale(1.05);
+}
+
+/* RESPONSIVIDADE PARA CELULARES */
+@media (max-width: 768px) {
+    .about-container {
+        grid-template-columns: 1fr; /* Empilha os blocos verticalmente */
+        gap: 3rem;
+        text-align: center;
+    }
+
+    .about-text {
+        text-align: center;
+    }
+
+    .aesthetic-box {
+        max-width: 280px; /* Reduz um pouco o tamanho no celular */
+        padding: 1.8rem;
+    }
+}
+
+/* ==========================================================================
+   5. BARRA DE FILTROS E CARDS DA DISCOGRAFIA
+   ========================================================================== */
+.filter-bar {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+}
+
+.filter-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    padding: 0.6rem 1.5rem;
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.filter-btn:hover, .filter-btn.active {
+    color: var(--text-main);
+    border-color: var(--accent-white);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.disco-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.album-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.album-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-white);
+}
+
+.album-cover-container {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border: 1px solid #1a1a1a;
+    margin-bottom: 1.5rem;
+    background-color: #121212;
+}
+
+.album-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: var(--transition-smooth);
+}
+
+.album-card:hover .album-img {
+    filter: grayscale(0%);
+    transform: scale(1.03);
+}
+
+.album-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+    letter-spacing: 1px;
+}
+
+.album-info p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   6. PAINEL DE PREVIEW DINÂMICO (MÚSICAS + SPOTIFY)
+   ========================================================================== */
+.tracklist-preview {
+    margin-top: 4rem;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--accent-white);
+    padding: 2.5rem;
+    transition: var(--transition-smooth);
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.tracklist-preview.hidden {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.tracklist-preview h3 {
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+.preview-layout-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    margin-top: 2rem;
+}
+
+@media(min-width: 768px) {
+    .preview-layout-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: start;
+    }
+}
+
+.preview-tracks-column {
+    width: 100%;
+}
+
+#track-list {
+    list-style: none;
+}
+
+/* Linha da música */
+.track-item {
+    padding: 1rem 0;
+    border-bottom: 1px solid #161616;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Alinhamento estrito à esquerda para o conteúdo interno */
+.track-content-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-align: left;
+    flex: 1;
+}
+
+.track-number {
+    color: #444;
+    font-weight: 700;
+    font-size: 0.9rem;
+    min-width: 20px;
+}
+
+.track-name {
+    color: var(--text-main);
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+}
+
+/* Selo [E] de Conteúdo Explícito */
+.explicit-badge {
+    background-color: #333;
+    color: #aaa;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 1px 4px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0;
+    border: 1px solid #444;
+}
+
+/* Alinhamento estrito à direita para a duração */
+.track-duration {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+    padding-left: 1rem;
+}
+
+/* Coluna do Player Embed do Spotify */
+.preview-player-column {
+    width: 100%;
+    border: 1px solid var(--border-color);
+    background-color: #000000;
+    font-size: 0;
+}
+
+.preview-player-column iframe {
+    display: block;
+    border-radius: 0px;
+}
+
+/* ==========================================================================
+   9. FOOTER PREMIUM (ATUALIZADO)
+   ========================================================================== */
+.nbhd-footer {
+    background-color: #050505; /* Um tom ligeiramente mais escuro que o bg-primary */
+    border-top: 1px solid var(--border-color);
+    padding: 4.5rem 2rem 2.5rem 2rem;
+    color: var(--text-muted);
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+    text-align: center;
+}
+
+/* Identidade visual interna */
+.footer-brand .footer-logo {
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: var(--text-main);
+    margin-bottom: 0.4rem;
+}
+
+.footer-brand .footer-tagline {
+    font-size: 0.85rem;
+    font-style: italic;
+    letter-spacing: 1px;
+    color: #666666;
+}
+
+/* Alinhamento dos ícones das redes sociais */
+.footer-socials {
+    display: flex;
+    gap: 1.8rem;
+    margin: 0.5rem 0;
+}
+
+.social-icon {
+    color: #555555; /* Cor cinza escura discreta padrão */
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Efeito Hover nos Ícones (Inverte para Branco Puro com brilho sutil) */
+.social-icon:hover {
+    color: var(--text-main);
+    transform: translateY(-4px);
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.4));
+}
+
+/* Links Rápidos de Navegação */
+.footer-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    transition: var(--transition-smooth);
+}
+
+.footer-links a:hover {
+    color: var(--text-main);
+}
+
+/* Linha de Direitos Autorais e Créditos */
+.footer-bottom {
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    padding-top: 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    color: #444444;
+}
+
+/* Responsividade Básica para Telas de Celular */
+@media (max-width: 600px) {
+    .nbhd-footer {
+        padding: 3rem 1rem 2rem 1rem;
+    }
+    
+    .footer-links {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+
+/* Alinhamento do cabeçalho do painel de faixas */
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Remove a borda antiga do h3 já que a borda agora fica no container do cabeçalho */
+.tracklist-preview h3 {
+    border-bottom: none;
+    margin-bottom: 0.2rem;
+}
+
+/* Texto do tempo total de escuta */
+.album-total-duration {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Botão elegante de Fechar (X) */
+.close-preview-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 2.2rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 0.5rem;
+    transition: var(--transition-smooth);
+}
+
+.close-preview-btn:hover {
+    color: var(--text-main);
+    transform: scale(1.1);
+}
+
+/* ==========================================================================
+   SISTEMA DE MÚSICAS FAVORITAS
+   ========================================================================== */
+
+/* Botão do coração */
+.fav-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin: 0 0.8rem 0 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+
+.fav-btn:hover {
+    transform: scale(1.2);
+}
+
+.fav-btn:active {
+    transform: scale(0.9);
+}
+
+/* O ícone SVG do coração */
+.heart-icon {
+    width: 16px;
+    height: 16px;
+    fill: transparent;
+    stroke: var(--text-muted);
+    stroke-width: 2px;
+    transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+/* Estado de Hover (mostra intenção antes do clique) */
+.fav-btn:hover .heart-icon {
+    stroke: var(--text-main);
+}
+
+/* ESTADO FAVORITADO (Preenchido e destacado) */
+.fav-btn.is-fav .heart-icon {
+    fill: #e51010; /* Vermelho escuro/vibrante, se quiser P&B total use var(--text-main) */
+    stroke: #e51010;
+}
+
+/* Ajuste sutil na track-content-left para alinhar os elementos verticalmente */
+.track-content-left {
+    display: flex;
+    align-items: center;
+}
+
+/* ==========================================================================
+   SEÇÃO DOS MEMBROS (ISOLADA PARA EVITAR CONFLITOS)
+   ========================================================================== */
+
+/* Container geral da seção */
+.band-members-section {
+    padding: 4rem 2rem;
+    background-color: #0b0b0b;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Container interno com limite de largura próprio */
+.band-members-section .membros-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+/* Títulos específicos da seção */
+.band-members-section .membros-section-title {
+    font-size: 2rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0 0 0.2rem 0;
+    color: var(--text-main);
+    border: none; /* Garante que não puxe bordas de outras seções */
+}
+
+.band-members-section .membros-section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 0 0 3rem 0;
+}
+
+/* Grid de cards */
+.band-members-section .members-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    width: 100%;
+}
+
+/* Estrutura do Card */
+.band-members-section .member-card {
+    background-color: #121212;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform var(--transition-smooth), border-color var(--transition-smooth);
+}
+
+.band-members-section .member-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--text-main);
+}
+
+/* Área da Foto */
+.band-members-section .member-photo-container {
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    background-color: #1a1a1a;
+}
+
+.band-members-section .member-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: filter var(--transition-smooth), transform var(--transition-smooth);
+    display: block;
+}
+
+.band-members-section .member-card:hover .member-img {
+    filter: grayscale(0%);
+    transform: scale(1.03);
+}
+
+/* Textos internos do Card */
+.band-members-section .member-info {
+    padding: 1.2rem;
+    text-align: left; /* Garante que o texto fique alinhado à esquerda no card */
+}
+
+.band-members-section .membros-card-title {
+    font-size: 1.15rem;
+    margin: 0 0 0.2rem 0;
+    color: var(--text-main);
+    border: none;
+}
+
+.band-members-section .member-role {
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin: 0 0 0.8rem 0;
+    font-weight: 600;
+}
+
+.band-members-section .member-bio {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: #a0a0a0;
+    margin: 0;
+}
+
+/* Responsividade específica da seção */
+@media (max-width: 768px) {
+    .band-members-section .members-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+/* ==========================================================================
+   SEÇÃO: SIGNIFICADO DOS SÍMBOLOS
+   ========================================================================== */
+.symbols-section {
+    padding: 6rem 2rem;
+    background-color: var(--bg-secondary); /* Alterna a cor de fundo para destacar */
+    border-bottom: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.symbols-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.symbols-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+    margin-top: 4rem;
+}
+
+.symbol-card {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+.symbol-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--text-main);
+}
+
+/* Container da Imagem do Símbolo */
+.symbol-image-container {
+    width: 100%;
+    height: 250px;
+    background-color: #0d0d0d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    overflow: hidden;
+}
+
+.symbol-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Garante que o símbolo não distorça indesejadamente */
+    filter: grayscale(100%) brightness(0.9);
+    transition: var(--transition-smooth);
+}
+
+.symbol-card:hover .symbol-img {
+    filter: grayscale(0%) brightness(1);
+    transform: scale(1.05);
+}
+
+/* Textos do Card */
+.symbol-info {
+    padding: 1.5rem;
+    text-align: left;
+}
+
+.symbol-info h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+    color: var(--text-main);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.symbol-info p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   SEÇÃO: LINHA DO TEMPO (TIMELINE)
+   ========================================================================== */
+.timeline-section {
+    padding: 6rem 2rem;
+    background-color: var(--bg-primary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.timeline-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Estrutura da Linha Guia Vertical */
+.timeline-vertical {
+    position: relative;
+    margin: 4rem auto 0 auto;
+    padding: 2rem 0;
+}
+
+/* A linha preta/branca vertical que corta o centro */
+.timeline-vertical::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--border-color), var(--text-main), var(--border-color));
+}
+
+/* Bloco de cada item da linha */
+.timeline-item {
+    position: relative;
+    width: 100%;
+    margin-bottom: 4rem;
+    display: flex;
+    justify-content: flex-end; /* Padrão joga o conteúdo pra direita */
+}
+
+/* Faz com que cada segundo item seja jogado para a esquerda */
+.timeline-item:nth-child(even) {
+    justify-content: flex-start;
+}
+
+/* O ponto indicador na linha central */
+.timeline-dot {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 12px;
+    background-color: var(--bg-primary);
+    border: 2px solid var(--text-main);
+    border-radius: 50%;
+    z-index: 10;
+    transition: var(--transition-smooth);
+}
+
+.timeline-item:hover .timeline-dot {
+    background-color: var(--text-main);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    scale: 1.2;
+}
+
+/* Caixa com o ano/data */
+.timeline-date {
+    position: absolute;
+    top: 0;
+    width: 45%;
+    font-size: 1.1rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+
+/* Alinha a data perfeitamente oposta ao conteúdo */
+.timeline-item:nth-child(odd) .timeline-date {
+    left: 0;
+    text-align: right;
+    padding-right: 2.5rem;
+}
+
+.timeline-item:nth-child(even) .timeline-date {
+    right: 0;
+    text-align: left;
+    padding-left: 2.5rem;
+}
+
+/* Caixa de conteúdo do texto */
+.timeline-content {
+    width: 45%;
+    padding: 1.8rem;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    text-align: left;
+    transition: var(--transition-smooth);
+}
+
+.timeline-item:hover .timeline-content {
+    border-color: var(--text-main);
+    transform: translateY(-2px);
+}
+
+.timeline-content h3 {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.8rem;
+    color: var(--text-main);
+}
+
+.timeline-content p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.timeline-content em {
+    color: var(--text-main);
+}
+
+/* Responsividade para telas menores (Celulares) */
+@media (max-width: 768px) {
+    /* Move a linha central inteira para o canto esquerdo */
+    .timeline-vertical::before {
+        left: 20px;
+    }
+
+    .timeline-item, .timeline-item:nth-child(even) {
+        justify-content: flex-end;
+        margin-bottom: 3rem;
+    }
+
+    .timeline-dot {
+        left: 20px;
+    }
+
+    /* Força os textos a ocuparem a largura total da tela do celular */
+    .timeline-content {
+        width: calc(100% - 50px);
+        padding: 1.2rem;
+    }
+
+    /* Reposiciona as datas para ficarem dentro/acima do card no mobile */
+    .timeline-date {
+        position: relative;
+        width: calc(100% - 50px);
+        text-align: left !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        margin-bottom: 0.5rem;
+        font-size: 1rem;
+    }
+}
