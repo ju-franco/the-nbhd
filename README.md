@@ -1,6 +1,6 @@
-# 🎵 `THE NBHD: Official Fan Site & Discografia Interativa (WEB)`
+# 🎵 `THE NBHD: Discografia Interativa (WEB)`
 
-<img src="img/logo.png" alt="Logo The Neighbourhood" width="210px"/>
+<img src="img/icones_logo.png" alt="Logo The Neighbourhood" width="210px"/>
 
 > Este é um projeto web desenvolvido como objeto de estudo contínuo para aplicação de boas práticas de engenharia de software frontend, manipulação avançada do DOM e arquitetura responsiva. A plataforma centraliza a biografia, a iconografia e a discografia completa da banda californiana *The Neighbourhood*.
 
@@ -24,11 +24,11 @@ A implementação garante uma jornada de usuário fluida, combinando fidelidade 
 
 | Início (Hero Vídeo) | A Banda & Membros |
 | :---: | :---: |
-| <img src="https://placehold.co/500x280/0a0a0a/FFFFFF?text=Hero+Video+Section" alt="Página Inicial" width="500"/> | <img src="https://placehold.co/500x280/121212/FFFFFF?text=Membros+da+Banda" alt="Seção Membros" width="500"/> | 
+| <img src="img/telas/inicio.jpg" alt="Página Inicial" width="500"/> | <img src="img/telas/membros.jpg" alt="Seção Membros" width="500"/> | 
 
-| Linha do Tempo | Discografia & Player |
+| Linha do Tempo | Discografia |
 | :---: | :---: |
-| <img src="https://placehold.co/500x280/0a0a0a/FFFFFF?text=Linha+do+Tempo+Vertical" alt="Linha do Tempo" width="500"/> | <img src="https://placehold.co/500x280/121212/FFFFFF?text=Grid+de+Discos+e+Faixas" alt="Catálogo e Player" width="500"/> | 
+| <img src="img/telas/linha-tempo.jpg" alt="Linha do Tempo" width="500"/> | <img src="img/telas/discografia.jpg" alt="Discografia" width="500"/> | 
 
 ---
 
